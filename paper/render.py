@@ -28,5 +28,5 @@ def build(out,title,abstract,story,top_h):
     col=lambda x,h,i:Frame(x,MY,CW,h,0,0,0,0,id=i); full=H-2*MY
     doc=BaseDocTemplate(out,pagesize=letter,title=title,author="Vishnu Rajeev")
     doc.addPageTemplates([PageTemplate("first",[Frame(MX,H-MY-top_h,W-2*MX,top_h,0,0,0,0,id="top"),col(MX,full-top_h,"a"),col(MX+CW+GAP,full-top_h,"b")],onPage=foot),PageTemplate("rest",[col(MX,full,"c"),col(MX+CW+GAP,full,"d")],onPage=foot)])
-    head=[P(title,"t"),Spacer(1,7),P("Vishnu Rajeev<br/>University of California, Berkeley<br/>22 December 2026 \u00b7 Draft","a"),Spacer(1,9),P("<b>Abstract.</b> "+abstract,"ab"),NextPageTemplate("rest"),FrameBreak()]
+    head=[P(title,"t"),Spacer(1,7),P("Vishnu Rajeev<br/>University of California, Berkeley<br/>22 December 2026","a"),Spacer(1,9),P("<b>Abstract.</b> "+abstract,"ab"),NextPageTemplate("rest"),FrameBreak()]
     doc.build(head+story); from pypdf import PdfReader; return len(PdfReader(out).pages)
