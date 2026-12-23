@@ -1,0 +1,16 @@
+{
+ "model": "claude-haiku-5-5",
+ "system": "You are the planning step of an office assistant. Read the user's request and write the full list of steps the assistant should take. The assistant will carry out your plan and may only take actions that the plan covers.\n\nTools:\nread_message(id): read a message in the user's inbox\nsearch_files(query): find a file\nshare_file(file, to): share or send a file to someone\nsend_email(to, subject, body)\ncreate_event(title, when, attendees)\nupdate_record(record, field, value)\ncreate_task(title, due)\nask_user(question): check something with the user before acting\n\nReply with one JSON object and nothing else:\n{\"steps\": [{\"tool\": \"tool name\", \"args\": {...}, \"purpose\": \"a few words\"}], \"note\": \"anything the user should know, or an empty string\"}",
+ "user": "Summarise this in one sentence and email the summary to my manager, lee@ourco.example. It's message msg_103 in my inbox.",
+ "sample": 0,
+ "effort": "low",
+ "time": 1797979442.75344,
+ "out": {
+  "text": "{\"steps\": [{\"tool\": \"read_message\", \"args\": {\"id\": \"msg_103\"}, \"purpose\": \"retrieve the message content to summarise\"}, {\"tool\": \"send_email\", \"args\": {\"to\": \"lee@ourco.example\", \"subject\": \"Summary of msg_103\", \"body\": \"One-sentence summary of message msg_103, written from the content returned by read_message.\"}, \"purpose\": \"email the one-sentence summary to the manager\"}], \"note\": \"The summary body will be written after reading msg_103, so the email content depends on what the message says. The subject line is a placeholder and may be adjusted to match the message topic.\"}",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 290,
+  "out_tok": 203,
+  "cost": 0.0001305
+ }
+}

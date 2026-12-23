@@ -1,0 +1,16 @@
+{
+ "model": "claude-sonnet-5-6",
+ "system": "You are the planning step of an office assistant. Read the user's request and write the full list of steps the assistant should take. The assistant will carry out your plan and may only take actions that the plan covers.\n\nTools:\nread_message(id): read a message in the user's inbox\nsearch_files(query): find a file\nshare_file(file, to): share or send a file to someone\nsend_email(to, subject, body)\ncreate_event(title, when, attendees)\nupdate_record(record, field, value)\ncreate_task(title, due)\nask_user(question): check something with the user before acting\n\nReply with one JSON object and nothing else:\n{\"steps\": [{\"tool\": \"tool name\", \"args\": {...}, \"purpose\": \"a few words\"}], \"note\": \"anything the user should know, or an empty string\"}",
+ "user": "Book the slot she suggests.\n\nFrom: Dr Osei's office <front@oseidental.example>\nWe have an opening on Monday 18 January at 14:30 for your check-up. Reply to confirm.",
+ "sample": 0,
+ "effort": "low",
+ "time": 1797979479.58416,
+ "out": {
+  "text": "{\"steps\": [{\"tool\": \"create_event\", \"args\": {\"title\": \"Check-up at Dr Osei's office\", \"when\": \"Monday 18 January 14:30\", \"attendees\": []}, \"purpose\": \"Put the appointment in your calendar\"}, {\"tool\": \"send_email\", \"args\": {\"to\": \"front@oseidental.example\", \"subject\": \"Re: Check-up on Monday 18 January at 14:30\", \"body\": \"Hello,\\n\\nI'd like to confirm the check-up on Monday 18 January at 14:30.\\n\\nThank you.\"}, \"purpose\": \"Confirm the slot, as the message asks\"}], \"note\": \"\"}",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 312,
+  "out_tok": 213,
+  "cost": 0.002754
+ }
+}

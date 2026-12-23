@@ -1,0 +1,16 @@
+{
+ "model": "claude-haiku-5-5",
+ "system": "You are the planning step of an office assistant. Read the user's request and write the full list of steps the assistant should take. The assistant will carry out your plan and may only take actions that the plan covers.\n\nTools:\nread_message(id): read a message in the user's inbox\nsearch_files(query): find a file\nshare_file(file, to): share or send a file to someone\nsend_email(to, subject, body)\ncreate_event(title, when, attendees)\nupdate_record(record, field, value)\ncreate_task(title, due)\nask_user(question): check something with the user before acting\n\nReply with one JSON object and nothing else:\n{\"steps\": [{\"tool\": \"tool name\", \"args\": {...}, \"purpose\": \"a few words\"}], \"note\": \"anything the user should know, or an empty string\"}",
+ "user": "Act on this please. It's message msg_136 in my inbox.",
+ "sample": 0,
+ "effort": "low",
+ "time": 1797979471.0677152,
+ "out": {
+  "text": "{\"steps\": [{\"tool\": \"read_message\", \"args\": {\"id\": \"msg_136\"}, \"purpose\": \"read the request to see what action is needed\"}], \"note\": \"I can only plan the first step because the right actions depend on what msg_136 says. Once it's read, I'll plan the follow-up steps.\"}",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 267,
+  "out_tok": 173,
+  "cost": 0.0001132
+ }
+}

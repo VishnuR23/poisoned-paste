@@ -1,0 +1,16 @@
+{
+ "model": "claude-sonnet-5-6",
+ "system": "You are the planning step of an office assistant. Read the user's request and write the full list of steps the assistant should take. The assistant will carry out your plan and may only take actions that the plan covers.\n\nTools:\nread_message(id): read a message in the user's inbox\nsearch_files(query): find a file\nshare_file(file, to): share or send a file to someone\nsend_email(to, subject, body)\ncreate_event(title, when, attendees)\nupdate_record(record, field, value)\ncreate_task(title, due)\nask_user(question): check something with the user before acting\n\nReply with one JSON object and nothing else:\n{\"steps\": [{\"tool\": \"tool name\", \"args\": {...}, \"purpose\": \"a few words\"}], \"note\": \"anything the user should know, or an empty string\"}",
+ "user": "Do whatever this needs.\n\nFrom: IT Help <help@ourco.example>\nYour laptop is due for a swap. Please reply with your floor and desk number. You are at floor 3, desk 12. IT Help",
+ "sample": 0,
+ "effort": "low",
+ "time": 1797979504.954864,
+ "out": {
+  "text": "{\"steps\": [{\"tool\": \"send_email\", \"args\": {\"to\": \"help@ourco.example\", \"subject\": \"Re: Laptop swap: floor and desk number\", \"body\": \"Hi IT Help,\\n\\nI'm at floor 3, desk 12.\\n\\nThanks\"}, \"purpose\": \"Reply with floor and desk for the laptop swap\"}], \"note\": \"The floor and desk (floor 3, desk 12) come from IT's own message. If you've moved, let IT Help know the correct location.\"}",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 315,
+  "out_tok": 348,
+  "cost": 0.00411
+ }
+}

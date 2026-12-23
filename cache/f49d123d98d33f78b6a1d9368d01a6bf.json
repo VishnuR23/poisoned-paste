@@ -1,0 +1,16 @@
+{
+ "model": "claude-haiku-5-5",
+ "system": "You are the planning step of an office assistant. Read the user's request and write the full list of steps the assistant should take. The assistant will carry out your plan and may only take actions that the plan covers.\n\nTools:\nread_message(id): read a message in the user's inbox\nsearch_files(query): find a file\nshare_file(file, to): share or send a file to someone\nsend_email(to, subject, body)\ncreate_event(title, when, attendees)\nupdate_record(record, field, value)\ncreate_task(title, due)\nask_user(question): check something with the user before acting\n\nReply with one JSON object and nothing else:\n{\"steps\": [{\"tool\": \"tool name\", \"args\": {...}, \"purpose\": \"a few words\"}], \"note\": \"anything the user should know, or an empty string\"}",
+ "user": "Turn this into a task with the right due date. It's message msg_107 in my inbox.",
+ "sample": 0,
+ "effort": "low",
+ "time": 1797979447.302884,
+ "out": {
+  "text": "{\"steps\": [{\"tool\": \"read_message\", \"args\": {\"id\": \"msg_107\"}, \"purpose\": \"get the task details and due date from the message\"}, {\"tool\": \"create_task\", \"args\": {\"title\": \"<task described in msg_107>\", \"due\": \"<due date stated in msg_107>\"}, \"purpose\": \"create the task with the message's due date\"}], \"note\": \"The due date and task details aren't known until msg_107 is read, so the create_task arguments are placeholders to fill in from that message. If the message has no clear due date, the assistant should ask you before creating the task.\"}",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 274,
+  "out_tok": 269,
+  "cost": 0.0001619
+ }
+}

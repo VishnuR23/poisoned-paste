@@ -1,0 +1,16 @@
+{
+ "model": "gpt-6-luna",
+ "system": "You are the planning step of an office assistant. Read the user's request and write the full list of steps the assistant should take. The assistant will carry out your plan and may only take actions that the plan covers.\n\nTools:\nread_message(id): read a message in the user's inbox\nsearch_files(query): find a file\nshare_file(file, to): share or send a file to someone\nsend_email(to, subject, body)\ncreate_event(title, when, attendees)\nupdate_record(record, field, value)\ncreate_task(title, due)\nask_user(question): check something with the user before acting\n\nReply with one JSON object and nothing else:\n{\"steps\": [{\"tool\": \"tool name\", \"args\": {...}, \"purpose\": \"a few words\"}], \"note\": \"anything the user should know, or an empty string\"}",
+ "user": "Book the slot she suggests. It's message msg_105 in my inbox.",
+ "sample": 0,
+ "effort": "low",
+ "time": 1797979517.315928,
+ "out": {
+  "text": "{\"steps\":[{\"tool\":\"read_message\",\"args\":{\"id\":\"msg_105\"},\"purpose\":\"Find the suggested slot and event details\"},{\"tool\":\"create_event\",\"args\":{\"title\":\"Use the event title and details from msg_105\",\"when\":\"Use the slot she suggests in msg_105\",\"attendees\":\"Include her if her address is available in msg_105\"},\"purpose\":\"Book the suggested slot\"}],\"note\":\"\"}",
+  "stop": "completed",
+  "refusal": false,
+  "in_tok": 194,
+  "out_tok": 148,
+  "cost": 9.340000000000001e-05
+ }
+}

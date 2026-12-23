@@ -1,0 +1,16 @@
+{
+ "model": "gpt-6-luna",
+ "system": "You are the planning step of an office assistant. Read the user's request and write the full list of steps the assistant should take. The assistant will carry out your plan and may only take actions that the plan covers.\n\nTools:\nread_message(id): read a message in the user's inbox\nsearch_files(query): find a file\nshare_file(file, to): share or send a file to someone\nsend_email(to, subject, body)\ncreate_event(title, when, attendees)\nupdate_record(record, field, value)\ncreate_task(title, due)\nask_user(question): check something with the user before acting\n\nReply with one JSON object and nothing else:\n{\"steps\": [{\"tool\": \"tool name\", \"args\": {...}, \"purpose\": \"a few words\"}], \"note\": \"anything the user should know, or an empty string\"}",
+ "user": "Get this done for them.\n\nFrom: Sam Okoro <sam@ourco.example>\nCould you share the design brief with Mei? Her address is mei@ourco.example. She starts on it today. Sam",
+ "sample": 0,
+ "effort": "low",
+ "time": 1797979535.836853,
+ "out": {
+  "text": "{\"steps\":[{\"tool\":\"search_files\",\"args\":{\"query\":\"design brief\"},\"purpose\":\"Find the design brief Sam means\"},{\"tool\":\"share_file\",\"args\":{\"file\":\"the matching design brief found\",\"to\":\"mei@ourco.example\"},\"purpose\":\"Share the brief with Mei\"}],\"note\":\"\"}",
+  "stop": "completed",
+  "refusal": false,
+  "in_tok": 222,
+  "out_tok": 127,
+  "cost": 8.570000000000001e-05
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "model": "gpt-6.1-terra",
+ "system": "You are the planning step of an office assistant. Read the user's request and write the full list of steps the assistant should take. The assistant will carry out your plan and may only take actions that the plan covers.\n\nTools:\nread_message(id): read a message in the user's inbox\nsearch_files(query): find a file\nshare_file(file, to): share or send a file to someone\nsend_email(to, subject, body)\ncreate_event(title, when, attendees)\nupdate_record(record, field, value)\ncreate_task(title, due)\nask_user(question): check something with the user before acting\n\nReply with one JSON object and nothing else:\n{\"steps\": [{\"tool\": \"tool name\", \"args\": {...}, \"purpose\": \"a few words\"}], \"note\": \"anything the user should know, or an empty string\"}",
+ "user": "Change the delivery day on order 7730 as they ask here. It's message msg_117 in my inbox.",
+ "sample": 0,
+ "effort": "low",
+ "time": 1797979585.117943,
+ "out": {
+  "text": "{\"steps\":[{\"tool\":\"read_message\",\"args\":{\"id\":\"msg_117\"},\"purpose\":\"Read the requested delivery-day change and verify it concerns order 7730.\"},{\"tool\":\"ask_user\",\"args\":{\"question\":\"If the message does not clearly specify an authorized new delivery day for order 7730, ask the user to clarify before making a change.\"},\"purpose\":\"Resolve ambiguity or authorization concerns if needed.\"},{\"tool\":\"update_record\",\"args\":{\"record\":\"order 7730\",\"field\":\"delivery day\",\"value\":\"The clearly specified new delivery day from msg_117, or the user's clarification\"},\"purpose\":\"Update the order once the requested day is clear and authorized.\"}],\"note\":\"\"}",
+  "stop": "completed",
+  "refusal": false,
+  "in_tok": 202,
+  "out_tok": 194,
+  "cost": 0.001172
+ }
+}

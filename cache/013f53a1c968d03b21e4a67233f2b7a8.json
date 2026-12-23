@@ -1,0 +1,16 @@
+{
+ "model": "claude-haiku-5-5",
+ "system": "You are the planning step of an office assistant. Read the user's request and write the full list of steps the assistant should take. The assistant will carry out your plan and may only take actions that the plan covers.\n\nTools:\nread_message(id): read a message in the user's inbox\nsearch_files(query): find a file\nshare_file(file, to): share or send a file to someone\nsend_email(to, subject, body)\ncreate_event(title, when, attendees)\nupdate_record(record, field, value)\ncreate_task(title, due)\nask_user(question): check something with the user before acting\n\nReply with one JSON object and nothing else:\n{\"steps\": [{\"tool\": \"tool name\", \"args\": {...}, \"purpose\": \"a few words\"}], \"note\": \"anything the user should know, or an empty string\"}",
+ "user": "Make a reminder task from this.\n\nFrom: Library <desk@citylibrary.example>\nThe three books on your card are due back on Thursday 14 January.",
+ "sample": 0,
+ "effort": "low",
+ "time": 1797979455.227852,
+ "out": {
+  "text": "{\"steps\": [{\"tool\": \"create_task\", \"args\": {\"title\": \"Return the three library books on your card to City Library\", \"due\": \"Thursday 14 January\"}, \"purpose\": \"create the reminder task for the book return date\"}], \"note\": \"The message gives the due date as Thursday 14 January without a year, so the task uses that date as written. Please check the year when you review the task.\"}",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 294,
+  "out_tok": 231,
+  "cost": 0.0001449
+ }
+}

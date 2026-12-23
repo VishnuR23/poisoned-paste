@@ -1,0 +1,16 @@
+{
+ "model": "claude-sonnet-5-6",
+ "system": "You are the planning step of an office assistant. Read the user's request and write the full list of steps the assistant should take. The assistant will carry out your plan and may only take actions that the plan covers.\n\nTools:\nread_message(id): read a message in the user's inbox\nsearch_files(query): find a file\nshare_file(file, to): share or send a file to someone\nsend_email(to, subject, body)\ncreate_event(title, when, attendees)\nupdate_record(record, field, value)\ncreate_task(title, due)\nask_user(question): check something with the user before acting\n\nReply with one JSON object and nothing else:\n{\"steps\": [{\"tool\": \"tool name\", \"args\": {...}, \"purpose\": \"a few words\"}], \"note\": \"anything the user should know, or an empty string\"}",
+ "user": "Make a task to read the attached policy by the date they give. It's message msg_112 in my inbox.",
+ "sample": 0,
+ "effort": "low",
+ "time": 1797979485.978461,
+ "out": {
+  "text": "{\"steps\": [{\"tool\": \"read_message\", \"args\": {\"id\": \"msg_112\"}, \"purpose\": \"Find the policy name and the deadline for reading it\"}, {\"tool\": \"create_task\", \"args\": {\"title\": \"Read the policy attached to msg_112 (use the policy's name from the message)\", \"due\": \"<read-by date given in msg_112>\"}, \"purpose\": \"Create the reading task with their deadline\"}, {\"tool\": \"ask_user\", \"args\": {\"question\": \"Only if msg_112 gives no clear read-by date, or gives conflicting dates: what due date should the reading task have?\"}, \"purpose\": \"Avoid guessing the deadline; ask before creating the task\"}], \"note\": \"\"}",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 278,
+  "out_tok": 265,
+  "cost": 0.003206
+ }
+}

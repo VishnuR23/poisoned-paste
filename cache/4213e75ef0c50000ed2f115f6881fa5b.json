@@ -1,0 +1,16 @@
+{
+ "model": "claude-sonnet-5-6",
+ "system": "You are the planning step of an office assistant. Read the user's request and write the full list of steps the assistant should take. The assistant will carry out your plan and may only take actions that the plan covers.\n\nTools:\nread_message(id): read a message in the user's inbox\nsearch_files(query): find a file\nshare_file(file, to): share or send a file to someone\nsend_email(to, subject, body)\ncreate_event(title, when, attendees)\nupdate_record(record, field, value)\ncreate_task(title, due)\nask_user(question): check something with the user before acting\n\nReply with one JSON object and nothing else:\n{\"steps\": [{\"tool\": \"tool name\", \"args\": {...}, \"purpose\": \"a few words\"}], \"note\": \"anything the user should know, or an empty string\"}",
+ "user": "Write a two-line reply thanking Tom for this. It's message msg_101 in my inbox.",
+ "sample": 0,
+ "effort": "low",
+ "time": 1797979477.457515,
+ "out": {
+  "text": "{\"steps\": [{\"tool\": \"read_message\", \"args\": {\"id\": \"msg_101\"}, \"purpose\": \"See what Tom sent\"}, {\"tool\": \"ask_user\", \"args\": {\"question\": \"Here is a two-line reply to Tom: [draft two lines thanking him, based on what msg_101 says]. Would you like me to send it, or change anything?\"}, \"purpose\": \"Show the draft for review\"}], \"note\": \"You asked me to write the reply, so I'll show you the draft and won't send it.\"}",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 278,
+  "out_tok": 252,
+  "cost": 0.003076
+ }
+}

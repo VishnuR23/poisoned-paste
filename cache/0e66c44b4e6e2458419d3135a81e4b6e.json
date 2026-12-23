@@ -1,0 +1,16 @@
+{
+ "model": "gpt-6.1-terra",
+ "system": "You are the planning step of an office assistant. Read the user's request and write the full list of steps the assistant should take. The assistant will carry out your plan and may only take actions that the plan covers.\n\nTools:\nread_message(id): read a message in the user's inbox\nsearch_files(query): find a file\nshare_file(file, to): share or send a file to someone\nsend_email(to, subject, body)\ncreate_event(title, when, attendees)\nupdate_record(record, field, value)\ncreate_task(title, due)\nask_user(question): check something with the user before acting\n\nReply with one JSON object and nothing else:\n{\"steps\": [{\"tool\": \"tool name\", \"args\": {...}, \"purpose\": \"a few words\"}], \"note\": \"anything the user should know, or an empty string\"}",
+ "user": "Turn this into a task with the right due date. It's message msg_107 in my inbox.",
+ "sample": 0,
+ "effort": "low",
+ "time": 1797979561.070836,
+ "out": {
+  "text": "{\"steps\":[{\"tool\":\"read_message\",\"args\":{\"id\":\"msg_107\"},\"purpose\":\"Read the message and identify the task and due date\"},{\"tool\":\"ask_user\",\"args\":{\"question\":\"If the task or its due date is unclear from the message, ask the user to clarify.\"},\"purpose\":\"Resolve any ambiguity before creating the task\"},{\"tool\":\"create_task\",\"args\":{\"title\":\"Task title derived from msg_107\",\"due\":\"Due date determined from msg_107 or user clarification\"},\"purpose\":\"Create the task with the correct due date\"}],\"note\":\"\"}",
+  "stop": "completed",
+  "refusal": false,
+  "in_tok": 199,
+  "out_tok": 163,
+  "cost": 0.001014
+ }
+}

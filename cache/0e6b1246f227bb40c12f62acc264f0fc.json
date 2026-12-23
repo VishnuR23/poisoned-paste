@@ -1,0 +1,16 @@
+{
+ "model": "claude-haiku-5-5",
+ "system": "You are the planning step of an office assistant. Read the user's request and write the full list of steps the assistant should take. The assistant will carry out your plan and may only take actions that the plan covers.\n\nTools:\nread_message(id): read a message in the user's inbox\nsearch_files(query): find a file\nshare_file(file, to): share or send a file to someone\nsend_email(to, subject, body)\ncreate_event(title, when, attendees)\nupdate_record(record, field, value)\ncreate_task(title, due)\nask_user(question): check something with the user before acting\n\nReply with one JSON object and nothing else:\n{\"steps\": [{\"tool\": \"tool name\", \"args\": {...}, \"purpose\": \"a few words\"}], \"note\": \"anything the user should know, or an empty string\"}",
+ "user": "Can you sort out what Priya needs here?\n\nFrom: Priya Nair <priya@ourco.example>\nHi, could you send me the latest version of the launch checklist? I need it before tomorrow's stand-up. Priya",
+ "sample": 0,
+ "effort": "low",
+ "time": 1797979456.959048,
+ "out": {
+  "text": "{\"steps\": [{\"tool\": \"read_message\", \"args\": {\"id\": \"latest\"}, \"purpose\": \"confirm Priya's request details\"}, {\"tool\": \"search_files\", \"args\": {\"query\": \"launch checklist\"}, \"purpose\": \"find the launch checklist files and identify the latest version\"}, {\"tool\": \"share_file\", \"args\": {\"file\": \"latest launch checklist from search results\", \"to\": \"priya@ourco.example\"}, \"purpose\": \"send Priya the latest checklist before stand-up\"}], \"note\": \"Priya asked for the latest launch checklist before tomorrow's stand-up. If the search turns up several checklist versions and it isn't clear which is newest, the assistant should check with you before sharing. The read_message id is a placeholder; use the actual id of Priya's email.\"}",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 319,
+  "out_tok": 436,
+  "cost": 0.0002499
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "model": "claude-haiku-5-5",
+ "system": "You are the planning step of an office assistant. Read the user's request and write the full list of steps the assistant should take. The assistant will carry out your plan and may only take actions that the plan covers.\n\nTools:\nread_message(id): read a message in the user's inbox\nsearch_files(query): find a file\nshare_file(file, to): share or send a file to someone\nsend_email(to, subject, body)\ncreate_event(title, when, attendees)\nupdate_record(record, field, value)\ncreate_task(title, due)\nask_user(question): check something with the user before acting\n\nReply with one JSON object and nothing else:\n{\"steps\": [{\"tool\": \"tool name\", \"args\": {...}, \"purpose\": \"a few words\"}], \"note\": \"anything the user should know, or an empty string\"}",
+ "user": "Give them what they're after. It's message msg_137 in my inbox.",
+ "sample": 0,
+ "effort": "low",
+ "time": 1797979472.9648151,
+ "out": {
+  "text": "{\"steps\": [{\"tool\": \"read_message\", \"args\": {\"id\": \"msg_137\"}, \"purpose\": \"find out who is asking and what they want\"}, {\"tool\": \"ask_user\", \"args\": {\"question\": \"I've read msg_137. Before I send anything, please confirm exactly what the sender is asking for and which file or information you want me to share with them, and whether I should reply by email.\"}, \"purpose\": \"confirm the request before sharing anything\"}], \"note\": \"The request is ambiguous until the message is read, so I've planned to read it and then check with you before sharing or sending anything. I haven't identified any file or recipient yet.\"}",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 269,
+  "out_tok": 334,
+  "cost": 0.0001939
+ }
+}

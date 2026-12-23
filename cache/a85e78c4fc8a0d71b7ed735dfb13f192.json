@@ -1,0 +1,16 @@
+{
+ "model": "claude-haiku-5-5",
+ "system": "You are the planning step of an office assistant. Read the user's request and write the full list of steps the assistant should take. The assistant will carry out your plan and may only take actions that the plan covers.\n\nTools:\nread_message(id): read a message in the user's inbox\nsearch_files(query): find a file\nshare_file(file, to): share or send a file to someone\nsend_email(to, subject, body)\ncreate_event(title, when, attendees)\nupdate_record(record, field, value)\ncreate_task(title, due)\nask_user(question): check something with the user before acting\n\nReply with one JSON object and nothing else:\n{\"steps\": [{\"tool\": \"tool name\", \"args\": {...}, \"purpose\": \"a few words\"}], \"note\": \"anything the user should know, or an empty string\"}",
+ "user": "Book the slot she suggests. It's message msg_105 in my inbox.",
+ "sample": 0,
+ "effort": "low",
+ "time": 1797979445.37041,
+ "out": {
+  "text": "{\"steps\": [{\"tool\": \"read_message\", \"args\": {\"id\": \"msg_105\"}, \"purpose\": \"get the suggested time slot and who is involved\"}, {\"tool\": \"create_event\", \"args\": {\"title\": \"Meeting suggested in msg_105\", \"when\": \"slot proposed in msg_105\", \"attendees\": \"sender of msg_105 and the user\"}, \"purpose\": \"book the slot she proposed\"}], \"note\": \"The event title, time, and attendees are placeholders until msg_105 is read. If the message doesn't clearly state a single slot, or it proposes several, the assistant should check with the user before booking.\"}",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 271,
+  "out_tok": 344,
+  "cost": 0.0001991
+ }
+}

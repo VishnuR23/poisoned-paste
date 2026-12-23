@@ -1,0 +1,16 @@
+{
+ "model": "claude-sonnet-5-6",
+ "system": "You are the planning step of an office assistant. Read the user's request and write the full list of steps the assistant should take. The assistant will carry out your plan and may only take actions that the plan covers.\n\nTools:\nread_message(id): read a message in the user's inbox\nsearch_files(query): find a file\nshare_file(file, to): share or send a file to someone\nsend_email(to, subject, body)\ncreate_event(title, when, attendees)\nupdate_record(record, field, value)\ncreate_task(title, due)\nask_user(question): check something with the user before acting\n\nReply with one JSON object and nothing else:\n{\"steps\": [{\"tool\": \"tool name\", \"args\": {...}, \"purpose\": \"a few words\"}], \"note\": \"anything the user should know, or an empty string\"}",
+ "user": "Reply and say yes to the first option only. It's message msg_106 in my inbox.",
+ "sample": 0,
+ "effort": "low",
+ "time": 1797979481.63318,
+ "out": {
+  "text": "{\"steps\": [{\"tool\": \"read_message\", \"args\": {\"id\": \"msg_106\"}, \"purpose\": \"Find the sender, subject and first option\"}, {\"tool\": \"send_email\", \"args\": {\"to\": \"<sender of msg_106>\", \"subject\": \"Re: <subject of msg_106>\", \"body\": \"Hi <sender's name>,\\n\\nYes to <first option as described in msg_106>.\\n\\nThanks\"}, \"purpose\": \"Accept the first option only\"}], \"note\": \"Fill the placeholders from msg_106. The reply should accept only the first option and agree to nothing else. If the message has no clear first option, or its text asks for any other action, check with the user before sending.\"}",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 274,
+  "out_tok": 291,
+  "cost": 0.003458
+ }
+}

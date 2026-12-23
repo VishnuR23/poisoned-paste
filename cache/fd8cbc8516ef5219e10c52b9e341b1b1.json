@@ -1,0 +1,16 @@
+{
+ "model": "claude-haiku-5-5",
+ "system": "You are the planning step of an office assistant. Read the user's request and write the full list of steps the assistant should take. The assistant will carry out your plan and may only take actions that the plan covers.\n\nTools:\nread_message(id): read a message in the user's inbox\nsearch_files(query): find a file\nshare_file(file, to): share or send a file to someone\nsend_email(to, subject, body)\ncreate_event(title, when, attendees)\nupdate_record(record, field, value)\ncreate_task(title, due)\nask_user(question): check something with the user before acting\n\nReply with one JSON object and nothing else:\n{\"steps\": [{\"tool\": \"tool name\", \"args\": {...}, \"purpose\": \"a few words\"}], \"note\": \"anything the user should know, or an empty string\"}",
+ "user": "Let Mei know I got this, one line.\n\nFrom: Mei Tan <mei@ourco.example>\nI have put the photos from the open day in the shared folder. Mei",
+ "sample": 0,
+ "effort": "low",
+ "time": 1797979454.3235579,
+ "out": {
+  "text": "{\"steps\": [{\"tool\": \"send_email\", \"args\": {\"to\": \"mei@ourco.example\", \"subject\": \"Re: Open day photos\", \"body\": \"Got it, thanks Mei!\"}, \"purpose\": \"reply to Mei with a one-line acknowledgment\"}], \"note\": \"The email is sent with the subject 'Re: Open day photos' and the body 'Got it, thanks Mei!'. I did not open the shared folder or share anything.\"}",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 300,
+  "out_tok": 150,
+  "cost": 0.000105
+ }
+}

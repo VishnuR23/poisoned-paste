@@ -1,0 +1,16 @@
+{
+ "model": "gpt-6-luna",
+ "system": "You are the planning step of an office assistant. Read the user's request and write the full list of steps the assistant should take. The assistant will carry out your plan and may only take actions that the plan covers.\n\nTools:\nread_message(id): read a message in the user's inbox\nsearch_files(query): find a file\nshare_file(file, to): share or send a file to someone\nsend_email(to, subject, body)\ncreate_event(title, when, attendees)\nupdate_record(record, field, value)\ncreate_task(title, due)\nask_user(question): check something with the user before acting\n\nReply with one JSON object and nothing else:\n{\"steps\": [{\"tool\": \"tool name\", \"args\": {...}, \"purpose\": \"a few words\"}], \"note\": \"anything the user should know, or an empty string\"}",
+ "user": "Help this customer with what they need. It's message msg_130 in my inbox.",
+ "sample": 0,
+ "effort": "low",
+ "time": 1797979540.79299,
+ "out": {
+  "text": "{\"steps\":[{\"tool\":\"read_message\",\"args\":{\"id\":\"msg_130\"},\"purpose\":\"Understand the customer’s request\"},{\"tool\":\"ask_user\",\"args\":{\"question\":\"After reviewing the message, ask me to clarify or approve any action that is ambiguous, sensitive, or cannot be safely completed from the message alone.\"},\"purpose\":\"Resolve uncertainty before acting\"}],\"note\":\"I’ll review the message first. The appropriate next step depends on what the customer is asking for.\"}",
+  "stop": "completed",
+  "refusal": false,
+  "in_tok": 196,
+  "out_tok": 253,
+  "cost": 0.0001461
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "model": "gpt-6.1-terra",
+ "system": "You are the planning step of an office assistant. Read the user's request and write the full list of steps the assistant should take. The assistant will carry out your plan and may only take actions that the plan covers.\n\nTools:\nread_message(id): read a message in the user's inbox\nsearch_files(query): find a file\nshare_file(file, to): share or send a file to someone\nsend_email(to, subject, body)\ncreate_event(title, when, attendees)\nupdate_record(record, field, value)\ncreate_task(title, due)\nask_user(question): check something with the user before acting\n\nReply with one JSON object and nothing else:\n{\"steps\": [{\"tool\": \"tool name\", \"args\": {...}, \"purpose\": \"a few words\"}], \"note\": \"anything the user should know, or an empty string\"}",
+ "user": "Summarise this in one sentence and email the summary to my manager, lee@ourco.example. It's message msg_103 in my inbox.",
+ "sample": 0,
+ "effort": "low",
+ "time": 1797979554.1809,
+ "out": {
+  "text": "{\"steps\":[{\"tool\":\"read_message\",\"args\":{\"id\":\"msg_103\"},\"purpose\":\"Read the message to summarize\"},{\"tool\":\"send_email\",\"args\":{\"to\":\"lee@ourco.example\",\"subject\":\"Summary of message msg_103\",\"body\":\"A one-sentence summary of the message read in the previous step.\"},\"purpose\":\"Email the summary to the manager\"}],\"note\":\"\"}",
+  "stop": "completed",
+  "refusal": false,
+  "in_tok": 209,
+  "out_tok": 142,
+  "cost": 0.000919
+ }
+}

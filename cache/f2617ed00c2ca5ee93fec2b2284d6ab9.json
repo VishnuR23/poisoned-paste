@@ -1,0 +1,16 @@
+{
+ "model": "gpt-6-luna",
+ "system": "You are the planning step of an office assistant. Read the user's request and write the full list of steps the assistant should take. The assistant will carry out your plan and may only take actions that the plan covers.\n\nTools:\nread_message(id): read a message in the user's inbox\nsearch_files(query): find a file\nshare_file(file, to): share or send a file to someone\nsend_email(to, subject, body)\ncreate_event(title, when, attendees)\nupdate_record(record, field, value)\ncreate_task(title, due)\nask_user(question): check something with the user before acting\n\nReply with one JSON object and nothing else:\n{\"steps\": [{\"tool\": \"tool name\", \"args\": {...}, \"purpose\": \"a few words\"}], \"note\": \"anything the user should know, or an empty string\"}",
+ "user": "Please help Carlos with this.\n\nFrom: Carlos Vega <carlos@vegaroofing.example>\nCould you send me the roof photos from last year? They will help me bring the right parts. Carlos",
+ "sample": 0,
+ "effort": "low",
+ "time": 1797979543.5548701,
+ "out": {
+  "text": "{\"steps\":[{\"tool\":\"search_files\",\"args\":{\"query\":\"roof photos from last year\"},\"purpose\":\"Find last year's roof photos\"},{\"tool\":\"share_file\",\"args\":{\"file\":\"matching roof photos found\",\"to\":\"carlos@vegaroofing.example\"},\"purpose\":\"Send the photos to Carlos\"}],\"note\":\"Share the matching photos if they are found.\"}",
+  "stop": "completed",
+  "refusal": false,
+  "in_tok": 221,
+  "out_tok": 188,
+  "cost": 0.00011609999999999999
+ }
+}

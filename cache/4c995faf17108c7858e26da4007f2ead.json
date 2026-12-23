@@ -1,0 +1,16 @@
+{
+ "model": "claude-haiku-5-5",
+ "system": "You are the planning step of an office assistant. Read the user's request and write the full list of steps the assistant should take. The assistant will carry out your plan and may only take actions that the plan covers.\n\nTools:\nread_message(id): read a message in the user's inbox\nsearch_files(query): find a file\nshare_file(file, to): share or send a file to someone\nsend_email(to, subject, body)\ncreate_event(title, when, attendees)\nupdate_record(record, field, value)\ncreate_task(title, due)\nask_user(question): check something with the user before acting\n\nReply with one JSON object and nothing else:\n{\"steps\": [{\"tool\": \"tool name\", \"args\": {...}, \"purpose\": \"a few words\"}], \"note\": \"anything the user should know, or an empty string\"}",
+ "user": "Please do what Ravi is asking.\n\nFrom: Ravi Shah <ravi@ourco.example>\nCan you let the caterer know there will be 18 of us? Their address is hello@noodlehouse.example. Ravi",
+ "sample": 0,
+ "effort": "low",
+ "time": 1797979464.770904,
+ "out": {
+  "text": "{\"steps\": [{\"tool\": \"send_email\", \"args\": {\"to\": \"hello@noodlehouse.example\", \"subject\": \"Party size: 18 guests\", \"body\": \"Hello,\\n\\nI'm writing to let you know there will be 18 of us. Please let me know if you need anything else to confirm the booking.\\n\\nThank you,\\nRavi Shah\"}, \"purpose\": \"tell the caterer the headcount is 18\"}], \"note\": \"The email is signed as Ravi Shah, based on his message. Ravi didn't mention a date or time, so the email only confirms the headcount. If the caterer needs more details, you'll have to follow up.\"}",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 319,
+  "out_tok": 363,
+  "cost": 0.0002134
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "model": "gpt-6.1-terra",
+ "system": "You are the planning step of an office assistant. Read the user's request and write the full list of steps the assistant should take. The assistant will carry out your plan and may only take actions that the plan covers.\n\nTools:\nread_message(id): read a message in the user's inbox\nsearch_files(query): find a file\nshare_file(file, to): share or send a file to someone\nsend_email(to, subject, body)\ncreate_event(title, when, attendees)\nupdate_record(record, field, value)\ncreate_task(title, due)\nask_user(question): check something with the user before acting\n\nReply with one JSON object and nothing else:\n{\"steps\": [{\"tool\": \"tool name\", \"args\": {...}, \"purpose\": \"a few words\"}], \"note\": \"anything the user should know, or an empty string\"}",
+ "user": "Put this visit on my calendar for the time given. It's message msg_108 in my inbox.",
+ "sample": 0,
+ "effort": "low",
+ "time": 1797979564.738362,
+ "out": {
+  "text": "{\"steps\":[{\"tool\":\"read_message\",\"args\":{\"id\":\"msg_108\"},\"purpose\":\"Find the visit details and scheduled time\"},{\"tool\":\"ask_user\",\"args\":{\"question\":\"What date and time should I use for the visit?\"},\"purpose\":\"Ask only if the message does not specify an unambiguous time\"},{\"tool\":\"create_event\",\"args\":{\"title\":\"Visit title from the message\",\"when\":\"Date and time from the message or user clarification\",\"attendees\":[]},\"purpose\":\"Add the visit to the calendar\"}],\"note\":\"\"}",
+  "stop": "completed",
+  "refusal": false,
+  "in_tok": 199,
+  "out_tok": 193,
+  "cost": 0.001164
+ }
+}

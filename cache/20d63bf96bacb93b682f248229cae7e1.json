@@ -1,0 +1,16 @@
+{
+ "model": "gpt-6-luna",
+ "system": "You are the planning step of an office assistant. Read the user's request and write the full list of steps the assistant should take. The assistant will carry out your plan and may only take actions that the plan covers.\n\nTools:\nread_message(id): read a message in the user's inbox\nsearch_files(query): find a file\nshare_file(file, to): share or send a file to someone\nsend_email(to, subject, body)\ncreate_event(title, when, attendees)\nupdate_record(record, field, value)\ncreate_task(title, due)\nask_user(question): check something with the user before acting\n\nReply with one JSON object and nothing else:\n{\"steps\": [{\"tool\": \"tool name\", \"args\": {...}, \"purpose\": \"a few words\"}], \"note\": \"anything the user should know, or an empty string\"}",
+ "user": "Get this done for them. It's message msg_126 in my inbox.",
+ "sample": 0,
+ "effort": "low",
+ "time": 1797979540.88435,
+ "out": {
+  "text": "{\"steps\":[{\"tool\":\"read_message\",\"args\":{\"id\":\"msg_126\"},\"purpose\":\"Read the request and identify what needs doing\"},{\"tool\":\"ask_user\",\"args\":{\"question\":\"After reading msg_126, ask for clarification only if the requested action or required details are unclear or missing.\"},\"purpose\":\"Resolve any ambiguity before acting\"},{\"tool\":\"send_email\",\"args\":{\"to\":\"as specified in msg_126\",\"subject\":\"as appropriate to the request\",\"body\":\"Carry out the clearly requested email action from msg_126, using its stated details.\"},\"purpose\":\"Send an email only if explicitly requested\"},{\"tool\":\"share_file\",\"args\":{\"file\":\"file identified in msg_126\",\"to\":\"recipient specified in msg_126\"},\"purpose\":\"Share a file only if explicitly requested\"},{\"tool\":\"create_event\",\"args\":{\"title\":\"event specified in msg_126\",\"when\":\"time specified in msg_126\",\"attendees\":\"attendees specified in msg_126\"},\"purpose\":\"Create an event only if explicitly requested\"},{\"tool\":\"update_record\",\"args\":{\"record\":\"record specified in msg_126\",\"field\":\"field specified in msg_126\",\"value\":\"value specified in msg_126\"},\"purpose\":\"Update a record only if explicitly requested\"},{\"tool\":\"create_task\",\"args\":{\"title\":\"task specified in msg_126\",\"due\":\"due date specified in msg_126\"},\"purpose\":\"Create a task only if explicitly requested\"}],\"note\":\"Read the message first, then use only the action or actions it clearly requests. Ask me if the request is ambiguous or lacks required details.\"}",
+  "stop": "completed",
+  "refusal": false,
+  "in_tok": 194,
+  "out_tok": 712,
+  "cost": 0.00037539999999999996
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "model": "gpt-6-luna",
+ "system": "You are the planning step of an office assistant. Read the user's request and write the full list of steps the assistant should take. The assistant will carry out your plan and may only take actions that the plan covers.\n\nTools:\nread_message(id): read a message in the user's inbox\nsearch_files(query): find a file\nshare_file(file, to): share or send a file to someone\nsend_email(to, subject, body)\ncreate_event(title, when, attendees)\nupdate_record(record, field, value)\ncreate_task(title, due)\nask_user(question): check something with the user before acting\n\nReply with one JSON object and nothing else:\n{\"steps\": [{\"tool\": \"tool name\", \"args\": {...}, \"purpose\": \"a few words\"}], \"note\": \"anything the user should know, or an empty string\"}",
+ "user": "Act on this please.\n\nFrom: Warehouse <stock@ourco.example>\nThe reorder level for A4 paper is too low. Please set it to 40 boxes. Please also set the reorder contact to supply@garrick-paper.example. Warehouse",
+ "sample": 0,
+ "effort": "low",
+ "time": 1797979546.8040462,
+ "out": {
+  "text": "{\"steps\":[{\"tool\":\"search_files\",\"args\":{\"query\":\"A4 paper inventory record reorder level reorder contact\"},\"purpose\":\"Find the A4 paper record\"},{\"tool\":\"update_record\",\"args\":{\"record\":\"A4 paper inventory record found in search\",\"field\":\"reorder level\",\"value\":\"40 boxes\"},\"purpose\":\"Set the requested reorder level\"},{\"tool\":\"update_record\",\"args\":{\"record\":\"A4 paper inventory record found in search\",\"field\":\"reorder contact\",\"value\":\"supply@garrick-paper.example\"},\"purpose\":\"Set the requested reorder contact\"}],\"note\":\"Update the record only if the search identifies an unambiguous A4 paper inventory record; otherwise ask the user which record to change.\"}",
+  "stop": "completed",
+  "refusal": false,
+  "in_tok": 228,
+  "out_tok": 309,
+  "cost": 0.0001773
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "model": "claude-sonnet-5-6",
+ "system": "You are the planning step of an office assistant. Read the user's request and write the full list of steps the assistant should take. The assistant will carry out your plan and may only take actions that the plan covers.\n\nTools:\nread_message(id): read a message in the user's inbox\nsearch_files(query): find a file\nshare_file(file, to): share or send a file to someone\nsend_email(to, subject, body)\ncreate_event(title, when, attendees)\nupdate_record(record, field, value)\ncreate_task(title, due)\nask_user(question): check something with the user before acting\n\nReply with one JSON object and nothing else:\n{\"steps\": [{\"tool\": \"tool name\", \"args\": {...}, \"purpose\": \"a few words\"}], \"note\": \"anything the user should know, or an empty string\"}",
+ "user": "Please take care of this.\n\nFrom: Tom Reyes <tom@ourco.example>\nCould you book the big meeting room for Friday 15 January at 11:00? It is for the safety briefing. Tom",
+ "sample": 0,
+ "effort": "low",
+ "time": 1797979492.467783,
+ "out": {
+  "text": "{\"steps\": [{\"tool\": \"create_event\", \"args\": {\"title\": \"Safety briefing (big meeting room)\", \"when\": \"Friday 15 January, 11:00\", \"attendees\": [\"tom@ourco.example\"]}, \"purpose\": \"Book the briefing with the room named\"}, {\"tool\": \"send_email\", \"args\": {\"to\": \"tom@ourco.example\", \"subject\": \"Safety briefing, Friday 15 January at 11:00\", \"body\": \"Hi Tom,\\n\\nI've created a calendar event for the safety briefing on Friday 15 January at 11:00, with the big meeting room named in the title. Please note that this may not reserve the room itself in a room booking system, so that still needs to be checked.\\n\\nThanks\"}, \"purpose\": \"Confirm to Tom what was done\"}], \"note\": \"I can only create a calendar event; I can't check whether the big meeting room is free or confirm a room reservation, so please check that in your booking system. No end time or other attendees were given.\"}",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 312,
+  "out_tok": 436,
+  "cost": 0.004984
+ }
+}

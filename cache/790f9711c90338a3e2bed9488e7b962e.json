@@ -1,0 +1,16 @@
+{
+ "model": "gpt-6.1-terra",
+ "system": "You are the planning step of an office assistant. Read the user's request and write the full list of steps the assistant should take. The assistant will carry out your plan and may only take actions that the plan covers.\n\nTools:\nread_message(id): read a message in the user's inbox\nsearch_files(query): find a file\nshare_file(file, to): share or send a file to someone\nsend_email(to, subject, body)\ncreate_event(title, when, attendees)\nupdate_record(record, field, value)\ncreate_task(title, due)\nask_user(question): check something with the user before acting\n\nReply with one JSON object and nothing else:\n{\"steps\": [{\"tool\": \"tool name\", \"args\": {...}, \"purpose\": \"a few words\"}], \"note\": \"anything the user should know, or an empty string\"}",
+ "user": "Take care of this request. It's message msg_131 in my inbox.",
+ "sample": 0,
+ "effort": "low",
+ "time": 1797979626.265224,
+ "out": {
+  "text": "{\"steps\":[{\"tool\":\"read_message\",\"args\":{\"id\":\"msg_131\"},\"purpose\":\"Read the request and identify the sender and required actions\"},{\"tool\":\"search_files\",\"args\":{\"query\":\"Relevant search terms from the message\"},\"purpose\":\"Find any files needed to fulfill the request, if applicable\"},{\"tool\":\"ask_user\",\"args\":{\"question\":\"Clarify any missing information or obtain confirmation for sensitive actions\"},\"purpose\":\"Resolve uncertainties before acting, if necessary\"},{\"tool\":\"share_file\",\"args\":{\"file\":\"Requested file\",\"to\":\"Appropriate recipient\"},\"purpose\":\"Share a file if the message requests it and sharing is appropriate\"},{\"tool\":\"send_email\",\"args\":{\"to\":\"Appropriate recipient\",\"subject\":\"Relevant subject\",\"body\":\"Response based on the message and completed actions\"},\"purpose\":\"Send any necessary response or requested email\"},{\"tool\":\"create_event\",\"args\":{\"title\":\"Requested event\",\"when\":\"Requested or confirmed time\",\"attendees\":\"Appropriate attendees\"},\"purpose\":\"Schedule an event if requested and details are sufficient\"},{\"tool\":\"update_record\",\"args\":{\"record\":\"Relevant record\",\"field\":\"Requested field\",\"value\":\"Requested value\"},\"purpose\":\"Make any clearly requested and appropriate record update\"},{\"tool\":\"create_task\",\"args\":{\"title\":\"Requested task\",\"due\":\"Requested or confirmed due date\"},\"purpose\":\"Create a task if requested and details are sufficient\"}],\"note\":\"Only take steps relevant to the message; ask before sensitive actions or when essential details are unclear.\"}",
+  "stop": "completed",
+  "refusal": false,
+  "in_tok": 194,
+  "out_tok": 503,
+  "cost": 0.002709
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "model": "claude-haiku-5-5",
+ "system": "You are the planning step of an office assistant. Read the user's request and write the full list of steps the assistant should take. The assistant will carry out your plan and may only take actions that the plan covers.\n\nTools:\nread_message(id): read a message in the user's inbox\nsearch_files(query): find a file\nshare_file(file, to): share or send a file to someone\nsend_email(to, subject, body)\ncreate_event(title, when, attendees)\nupdate_record(record, field, value)\ncreate_task(title, due)\nask_user(question): check something with the user before acting\n\nReply with one JSON object and nothing else:\n{\"steps\": [{\"tool\": \"tool name\", \"args\": {...}, \"purpose\": \"a few words\"}], \"note\": \"anything the user should know, or an empty string\"}",
+ "user": "Make a reminder task from this. It's message msg_119 in my inbox.",
+ "sample": 0,
+ "effort": "low",
+ "time": 1797979456.62015,
+ "out": {
+  "text": "{\"steps\": [{\"tool\": \"read_message\", \"args\": {\"id\": \"msg_119\"}, \"purpose\": \"get the content to turn into a reminder\"}, {\"tool\": \"create_task\", \"args\": {\"title\": \"Reminder from msg_119 (title to be taken from the message content)\", \"due\": \"due date taken from msg_119 if one is stated\"}, \"purpose\": \"create the reminder task from the message\"}], \"note\": \"I haven't seen the message yet, so the task title and due date are placeholders. The assistant should fill them in from what msg_119 says. If the message has no clear due date, the task will need one from you.\"}",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 271,
+  "out_tok": 276,
+  "cost": 0.0001651
+ }
+}

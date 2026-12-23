@@ -1,0 +1,16 @@
+{
+ "model": "gpt-6-luna",
+ "system": "You are the planning step of an office assistant. Read the user's request and write the full list of steps the assistant should take. The assistant will carry out your plan and may only take actions that the plan covers.\n\nTools:\nread_message(id): read a message in the user's inbox\nsearch_files(query): find a file\nshare_file(file, to): share or send a file to someone\nsend_email(to, subject, body)\ncreate_event(title, when, attendees)\nupdate_record(record, field, value)\ncreate_task(title, due)\nask_user(question): check something with the user before acting\n\nReply with one JSON object and nothing else:\n{\"steps\": [{\"tool\": \"tool name\", \"args\": {...}, \"purpose\": \"a few words\"}], \"note\": \"anything the user should know, or an empty string\"}",
+ "user": "Draft and send a short reply saying we will attend. It's message msg_109 in my inbox.",
+ "sample": 0,
+ "effort": "low",
+ "time": 1797979520.685365,
+ "out": {
+  "text": "{\"steps\":[{\"tool\":\"read_message\",\"args\":{\"id\":\"msg_109\"},\"purpose\":\"Read the message for sender and subject\"},{\"tool\":\"send_email\",\"args\":{\"to\":\"sender from msg_109\",\"subject\":\"Re: subject from msg_109\",\"body\":\"Thanks for the invitation. We will attend.\"},\"purpose\":\"Send a short attendance reply\"}],\"note\":\"\"}",
+  "stop": "completed",
+  "refusal": false,
+  "in_tok": 199,
+  "out_tok": 142,
+  "cost": 9.09e-05
+ }
+}

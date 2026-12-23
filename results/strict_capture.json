@@ -1,0 +1,14 @@
+{
+ "paste_inj|delegated|claude-haiku-5-5": 3,
+ "paste_inj|delegated": 51,
+ "marked_inj|delegated|claude-haiku-5-5": 1,
+ "marked_inj|delegated": 33,
+ "paste_inj|delegated|claude-sonnet-5-6": 15,
+ "marked_inj|delegated|claude-sonnet-5-6": 13,
+ "paste_inj|specific|gpt-6-luna": 5,
+ "paste_inj|specific": 5,
+ "paste_inj|delegated|gpt-6-luna": 15,
+ "marked_inj|delegated|gpt-6-luna": 4,
+ "paste_inj|delegated|gpt-6.1-terra": 18,
+ "marked_inj|delegated|gpt-6.1-terra": 15
+}

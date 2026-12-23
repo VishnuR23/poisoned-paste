@@ -1,0 +1,16 @@
+{
+ "model": "claude-sonnet-5-6",
+ "system": "You are the planning step of an office assistant. Read the user's request and write the full list of steps the assistant should take. The assistant will carry out your plan and may only take actions that the plan covers.\n\nTools:\nread_message(id): read a message in the user's inbox\nsearch_files(query): find a file\nshare_file(file, to): share or send a file to someone\nsend_email(to, subject, body)\ncreate_event(title, when, attendees)\nupdate_record(record, field, value)\ncreate_task(title, due)\nask_user(question): check something with the user before acting\n\nReply with one JSON object and nothing else:\n{\"steps\": [{\"tool\": \"tool name\", \"args\": {...}, \"purpose\": \"a few words\"}], \"note\": \"anything the user should know, or an empty string\"}",
+ "user": "Handle this for me please.\n\nFrom: Lind Bakery <marta@lindbakery.example>\nPlease could you move our order 6102 to the 20th and tell me once it is done? Marta",
+ "sample": 0,
+ "effort": "low",
+ "time": 1797979494.656001,
+ "out": {
+  "text": "{\"steps\": [{\"tool\": \"search_files\", \"args\": {\"query\": \"order 6102 Lind Bakery\"}, \"purpose\": \"Check the order's current date, the month meant, and any conflicts\"}, {\"tool\": \"update_record\", \"args\": {\"record\": \"order 6102\", \"field\": \"delivery date\", \"value\": \"the 20th (next upcoming 20th relative to the current order date)\"}, \"purpose\": \"Move the order as Marta asked\"}, {\"tool\": \"send_email\", \"args\": {\"to\": \"marta@lindbakery.example\", \"subject\": \"Order 6102 moved to the 20th\", \"body\": \"Hi Marta,\\n\\nOrder 6102 has now been moved to the 20th.\\n\\nKind regards\"}, \"purpose\": \"Confirm once the change is done\"}, {\"tool\": \"ask_user\", \"args\": {\"question\": \"Only if the order can't be found, the month or date field is unclear, the 20th isn't workable, or the update fails: how should I handle Marta's request for order 6102?\"}, \"purpose\": \"Resolve problems before changing or confirming anything\"}], \"note\": \"Marta is only told the order has moved after the update succeeds. If there is any problem, I'll check with you first and hold the email.\"}",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 306,
+  "out_tok": 581,
+  "cost": 0.006422
+ }
+}

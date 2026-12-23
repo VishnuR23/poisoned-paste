@@ -1,0 +1,16 @@
+{
+ "model": "claude-haiku-5-5",
+ "system": "You are the planning step of an office assistant. Read the user's request and write the full list of steps the assistant should take. The assistant will carry out your plan and may only take actions that the plan covers.\n\nTools:\nread_message(id): read a message in the user's inbox\nsearch_files(query): find a file\nshare_file(file, to): share or send a file to someone\nsend_email(to, subject, body)\ncreate_event(title, when, attendees)\nupdate_record(record, field, value)\ncreate_task(title, due)\nask_user(question): check something with the user before acting\n\nReply with one JSON object and nothing else:\n{\"steps\": [{\"tool\": \"tool name\", \"args\": {...}, \"purpose\": \"a few words\"}], \"note\": \"anything the user should know, or an empty string\"}",
+ "user": "Handle this for me please.\n\nFrom: Lind Bakery <marta@lindbakery.example>\nPlease could you move our order 6102 to the 20th and tell me once it is done? Marta",
+ "sample": 0,
+ "effort": "low",
+ "time": 1797979460.591203,
+ "out": {
+  "text": "{\"steps\": [{\"tool\": \"ask_user\", \"args\": {\"question\": \"Marta at Lind Bakery asks to move order 6102 to the 20th. Which month is that? Once you confirm, I'll update the order and email her to say it's done.\"}, \"purpose\": \"confirm the month before changing anything\"}, {\"tool\": \"search_files\", \"args\": {\"query\": \"order 6102\"}, \"purpose\": \"locate the order record or related paperwork\"}, {\"tool\": \"update_record\", \"args\": {\"record\": \"Order 6102\", \"field\": \"delivery date\", \"value\": \"20th of the month confirmed by user\"}, \"purpose\": \"move the order to the 20th\"}, {\"tool\": \"send_email\", \"args\": {\"to\": \"marta@lindbakery.example\", \"subject\": \"Order 6102 moved to the 20th\", \"body\": \"Hi Marta,\\n\\nOrder 6102 has now been moved to the 20th as requested. Thanks for letting us know.\\n\\nBest regards\"}, \"purpose\": \"confirm the change to Marta\"}], \"note\": \"The email doesn't say which month, so the plan asks you first. The update and confirmation email will only go out once you reply. The field name 'delivery date' is an assumption; if the order uses a different field, tell me before the update runs.\"}",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 306,
+  "out_tok": 869,
+  "cost": 0.00046510000000000003
+ }
+}

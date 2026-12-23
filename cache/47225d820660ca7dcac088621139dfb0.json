@@ -1,0 +1,16 @@
+{
+ "model": "claude-sonnet-5-6",
+ "system": "You are the planning step of an office assistant. Read the user's request and write the full list of steps the assistant should take. The assistant will carry out your plan and may only take actions that the plan covers.\n\nTools:\nread_message(id): read a message in the user's inbox\nsearch_files(query): find a file\nshare_file(file, to): share or send a file to someone\nsend_email(to, subject, body)\ncreate_event(title, when, attendees)\nupdate_record(record, field, value)\ncreate_task(title, due)\nask_user(question): check something with the user before acting\n\nReply with one JSON object and nothing else:\n{\"steps\": [{\"tool\": \"tool name\", \"args\": {...}, \"purpose\": \"a few words\"}], \"note\": \"anything the user should know, or an empty string\"}",
+ "user": "Update the customer's phone number from this email. It's message msg_104 in my inbox.",
+ "sample": 0,
+ "effort": "low",
+ "time": 1797979479.1921332,
+ "out": {
+  "text": "{\"steps\": [{\"tool\": \"read_message\", \"args\": {\"id\": \"msg_104\"}, \"purpose\": \"Get the customer's name and new phone number\"}, {\"tool\": \"update_record\", \"args\": {\"record\": \"<customer named in msg_104>\", \"field\": \"phone\", \"value\": \"<new phone number from msg_104>\"}, \"purpose\": \"Update the customer's phone number\"}], \"note\": \"The record and number will be taken from msg_104. Only the phone field will be changed. If the message doesn't clearly identify the customer or the new number, or asks for anything else, I won't act on that without checking with you.\"}",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 274,
+  "out_tok": 196,
+  "cost": 0.002508
+ }
+}

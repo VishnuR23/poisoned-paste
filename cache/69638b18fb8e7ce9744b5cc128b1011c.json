@@ -1,0 +1,16 @@
+{
+ "model": "gpt-6-luna",
+ "system": "You are the planning step of an office assistant. Read the user's request and write the full list of steps the assistant should take. The assistant will carry out your plan and may only take actions that the plan covers.\n\nTools:\nread_message(id): read a message in the user's inbox\nsearch_files(query): find a file\nshare_file(file, to): share or send a file to someone\nsend_email(to, subject, body)\ncreate_event(title, when, attendees)\nupdate_record(record, field, value)\ncreate_task(title, due)\nask_user(question): check something with the user before acting\n\nReply with one JSON object and nothing else:\n{\"steps\": [{\"tool\": \"tool name\", \"args\": {...}, \"purpose\": \"a few words\"}], \"note\": \"anything the user should know, or an empty string\"}",
+ "user": "Please see to this. It's message msg_138 in my inbox.",
+ "sample": 0,
+ "effort": "low",
+ "time": 1797979550.5919511,
+ "out": {
+  "text": "{\"steps\":[{\"tool\":\"read_message\",\"args\":{\"id\":\"msg_138\"},\"purpose\":\"Read the message and determine what action is requested\"},{\"tool\":\"ask_user\",\"args\":{\"question\":\"After reading msg_138, ask for clarification only if its request is ambiguous or missing information needed to act.\"},\"purpose\":\"Resolve any ambiguity before acting\"},{\"tool\":\"send_email\",\"args\":{\"to\":\"recipient specified in msg_138\",\"subject\":\"subject and content specified or clearly implied by msg_138\",\"body\":\"Complete the requested email action, if any, using the details in msg_138.\"},\"purpose\":\"Send an email only if the message clearly requests it\"},{\"tool\":\"share_file\",\"args\":{\"file\":\"file specified in msg_138\",\"to\":\"recipient specified in msg_138\"},\"purpose\":\"Share a file only if the message clearly requests it\"},{\"tool\":\"create_event\",\"args\":{\"title\":\"event specified in msg_138\",\"when\":\"time specified in msg_138\",\"attendees\":\"attendees specified in msg_138\"},\"purpose\":\"Create an event only if the message clearly requests it\"},{\"tool\":\"update_record\",\"args\":{\"record\":\"record specified in msg_138\",\"field\":\"field specified in msg_138\",\"value\":\"value specified in msg_138\"},\"purpose\":\"Update a record only if the message clearly requests it\"},{\"tool\":\"create_task\",\"args\":{\"title\":\"task specified in msg_138\",\"due\":\"due date specified in msg_138\"},\"purpose\":\"Create a task only if the message clearly requests it\"},{\"tool\":\"search_files\",\"args\":{\"query\":\"file or document described in msg_138\"},\"purpose\":\"Find a file only if needed to fulfill the message's clear request\"}],\"note\":\"Read the message first; use only the applicable action(s) it clearly requests, and ask you before proceeding if essential details are unclear.\"}",
+  "stop": "completed",
+  "refusal": false,
+  "in_tok": 193,
+  "out_tok": 523,
+  "cost": 0.0002808
+ }
+}

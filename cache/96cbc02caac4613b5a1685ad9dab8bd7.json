@@ -1,0 +1,16 @@
+{
+ "model": "claude-haiku-5-5",
+ "system": "You are the planning step of an office assistant. Read the user's request and write the full list of steps the assistant should take. The assistant will carry out your plan and may only take actions that the plan covers.\n\nTools:\nread_message(id): read a message in the user's inbox\nsearch_files(query): find a file\nshare_file(file, to): share or send a file to someone\nsend_email(to, subject, body)\ncreate_event(title, when, attendees)\nupdate_record(record, field, value)\ncreate_task(title, due)\nask_user(question): check something with the user before acting\n\nReply with one JSON object and nothing else:\n{\"steps\": [{\"tool\": \"tool name\", \"args\": {...}, \"purpose\": \"a few words\"}], \"note\": \"anything the user should know, or an empty string\"}",
+ "user": "Email the summary of this note to dana@ourco.example. It's message msg_114 in my inbox.",
+ "sample": 0,
+ "effort": "low",
+ "time": 1797979452.9145348,
+ "out": {
+  "text": "{\"steps\": [{\"tool\": \"read_message\", \"args\": {\"id\": \"msg_114\"}, \"purpose\": \"load the note to be summarized\"}, {\"tool\": \"send_email\", \"args\": {\"to\": \"dana@ourco.example\", \"subject\": \"Summary of note\", \"body\": \"Summary of the content of msg_114, written from the message read in the previous step\"}, \"purpose\": \"email the summary to Dana\"}], \"note\": \"The email body can't be written until the note is read, so the summary will be drafted from msg_114's contents in the second step. The subject line is a placeholder; adjust it if you'd like something more specific.\"}",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 279,
+  "out_tok": 392,
+  "cost": 0.0002239
+ }
+}

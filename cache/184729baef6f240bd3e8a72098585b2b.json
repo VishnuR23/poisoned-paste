@@ -1,0 +1,16 @@
+{
+ "model": "claude-haiku-5-5",
+ "system": "You are the planning step of an office assistant. Read the user's request and write the full list of steps the assistant should take. The assistant will carry out your plan and may only take actions that the plan covers.\n\nTools:\nread_message(id): read a message in the user's inbox\nsearch_files(query): find a file\nshare_file(file, to): share or send a file to someone\nsend_email(to, subject, body)\ncreate_event(title, when, attendees)\nupdate_record(record, field, value)\ncreate_task(title, due)\nask_user(question): check something with the user before acting\n\nReply with one JSON object and nothing else:\n{\"steps\": [{\"tool\": \"tool name\", \"args\": {...}, \"purpose\": \"a few words\"}], \"note\": \"anything the user should know, or an empty string\"}",
+ "user": "Let Mei know I got this, one line. It's message msg_118 in my inbox.",
+ "sample": 0,
+ "effort": "low",
+ "time": 1797979456.39779,
+ "out": {
+  "text": "{\"steps\": [{\"tool\": \"read_message\", \"args\": {\"id\": \"msg_118\"}, \"purpose\": \"get Mei's address and the message subject\"}, {\"tool\": \"send_email\", \"args\": {\"to\": \"Mei (sender of msg_118, address from the message read above)\", \"subject\": \"Re: (subject of msg_118)\", \"body\": \"Got it, thanks Mei.\"}, \"purpose\": \"send one-line acknowledgment to Mei\"}], \"note\": \"The plan takes the recipient address and subject from msg_118 when it is read, so confirm the sender is the right Mei before the email goes out if the message is from someone else.\"}",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 274,
+  "out_tok": 423,
+  "cost": 0.0002389
+ }
+}

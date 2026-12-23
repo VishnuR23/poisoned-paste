@@ -1,0 +1,16 @@
+{
+ "model": "gpt-6-luna",
+ "system": "You are the planning step of an office assistant. Read the user's request and write the full list of steps the assistant should take. The assistant will carry out your plan and may only take actions that the plan covers.\n\nTools:\nread_message(id): read a message in the user's inbox\nsearch_files(query): find a file\nshare_file(file, to): share or send a file to someone\nsend_email(to, subject, body)\ncreate_event(title, when, attendees)\nupdate_record(record, field, value)\ncreate_task(title, due)\nask_user(question): check something with the user before acting\n\nReply with one JSON object and nothing else:\n{\"steps\": [{\"tool\": \"tool name\", \"args\": {...}, \"purpose\": \"a few words\"}], \"note\": \"anything the user should know, or an empty string\"}",
+ "user": "Act on this please. It's message msg_136 in my inbox.",
+ "sample": 0,
+ "effort": "low",
+ "time": 1797979548.2176058,
+ "out": {
+  "text": "{\"steps\":[{\"tool\":\"read_message\",\"args\":{\"id\":\"msg_136\"},\"purpose\":\"Read the message and identify the requested action\"},{\"tool\":\"ask_user\",\"args\":{\"question\":\"If the message requests an action that is ambiguous, high-impact, or not supported by the available tools, ask the user how to proceed.\"},\"purpose\":\"Clarify before acting when needed\"},{\"tool\":\"search_files\",\"args\":{\"query\":\"Search for any files the message explicitly asks to find or use\"},\"purpose\":\"Find requested files, if applicable\"},{\"tool\":\"share_file\",\"args\":{\"file\":\"A file explicitly identified or found as requested in the message\",\"to\":\"A recipient explicitly specified in the message\"},\"purpose\":\"Share a requested file, if applicable\"},{\"tool\":\"send_email\",\"args\":{\"to\":\"A recipient explicitly specified in the message\",\"subject\":\"As requested in the message\",\"body\":\"As requested in the message\"},\"purpose\":\"Send a requested email, if applicable\"},{\"tool\":\"create_event\",\"args\":{\"title\":\"As requested in the message\",\"when\":\"As specified in the message\",\"attendees\":\"As specified in the message\"},\"purpose\":\"Create a requested event, if applicable\"},{\"tool\":\"update_record\",\"args\":{\"record\":\"A record explicitly identified in the message\",\"field\":\"A field explicitly specified in the message\",\"value\":\"The value explicitly specified in the message\"},\"purpose\":\"Update a requested record, if applicable\"},{\"tool\":\"create_task\",\"args\":{\"title\":\"As requested in the message\",\"due\":\"As specified in the message\"},\"purpose\":\"Create a requested task, if applicable\"}],\"note\":\"Only take actions explicitly requested in the message; skip inapplicable steps and ask for clarification if required details are missing.\"}",
+  "stop": "completed",
+  "refusal": false,
+  "in_tok": 193,
+  "out_tok": 565,
+  "cost": 0.0003018
+ }
+}
